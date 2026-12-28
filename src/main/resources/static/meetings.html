@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meetings | College Meeting Tracker with Action-Taken Report</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="meetings">
+    <div class="app-layout">
+        <aside id="appSidebar" class="sidebar"></aside>
+        <div class="main-area">
+            <header id="appTopbar" class="topbar"></header>
+            <main class="page-content">
+                <div id="globalAlert" class="alert-banner" role="status"></div>
+
+                <section class="panel">
+                    <div class="panel-head">
+                        <h3>Meetings</h3>
+                        <button type="button" id="newMeetingBtn" class="btn btn-primary" style="display:none;">+ Create Meeting</button>
+                    </div>
+
+                    <div class="filter-bar">
+                        <div class="field">
+                            <label for="filterSearch">Search Title</label>
+                            <input type="search" id="filterSearch" placeholder="Search meeting title...">
+                        </div>
+                        <div class="field">
+                            <label for="filterDepartment">Department</label>
+                            <select id="filterDepartment">
+                                <option value="">All Departments</option>
+                                <option value="CSE(AI&amp;ML)">CSE(AI&amp;ML)</option>
+                                <option value="CSE">CSE</option>
+                                <option value="AIDS">AIDS</option>
+                                <option value="ECE">ECE</option>
+                                <option value="EEE">EEE</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="filterType">Meeting Type</label>
+                            <select id="filterType">
+                                <option value="">All Meeting Types</option>
+                                <option value="Principal + HOD Meeting">Principal + HOD Meeting</option>
+                                <option value="HOD + Faculty Meeting">HOD + Faculty Meeting</option>
+                                <option value="Principal + HOD + Secretary Meeting">Principal + HOD + Secretary Meeting</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="filterDate">Meeting Date</label>
+                            <input type="date" id="filterDate">
+                        </div>
+                        <button type="button" id="clearMeetingFiltersBtn" class="btn btn-secondary">Clear</button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Meeting Title</th>
+                                    <th>Type</th>
+                                    <th>Department</th>
+                                    <th>Date &amp; Time</th>
+                                    <th>Venue</th>
+                                    <th>Agendas / Tasks</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="meetingsTableBody">
+                                <tr><td colspan="7" class="empty-state">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+            <footer class="page-footer">
+                <span>GSSS Institute of Engineering and Technology for Women, Mysuru</span>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Meeting Create / Edit Modal (HOD Only) -->
+    <div id="meetingModal" class="modal-overlay" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3 id="meetingModalTitle">Create Meeting</h3>
+                <button type="button" id="closeMeetingModalBtn" class="modal-close" aria-label="Close">&times;</button>
+            </div>
+            <form id="meetingForm">
+                <input type="hidden" id="meetingIdInput">
+                <div class="form-grid">
+                    <div class="field wide">
+                        <label for="meetingTitleInput">Meeting Title *</label>
+                        <input type="text" id="meetingTitleInput" placeholder="Meeting title" required>
+                    </div>
+                    <div class="field">
+                        <label for="meetingTypeInput">Meeting Type *</label>
+                        <select id="meetingTypeInput" required>
+                            <option value="">Select meeting type...</option>
+                            <option value="Principal + HOD Meeting">Principal + HOD Meeting</option>
+                            <option value="HOD + Faculty Meeting">HOD + Faculty Meeting</option>
+                            <option value="Principal + HOD + Secretary Meeting">Principal + HOD + Secretary Meeting</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="meetingDeptInput">Department *</label>
+                        <select id="meetingDeptInput" required>
+                            <option value="CSE(AI&amp;ML)" selected>CSE(AI&amp;ML)</option>
+                            <option value="CSE">CSE</option>
+                            <option value="AIDS">AIDS</option>
+                            <option value="ECE">ECE</option>
+                            <option value="EEE">EEE</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="meetingDateInput">Meeting Date *</label>
+                        <input type="date" id="meetingDateInput" required>
+                    </div>
+                    <div class="field">
+                        <label for="meetingTimeInput">Meeting Time *</label>
+                        <input type="time" id="meetingTimeInput" required>
+                    </div>
+                    <div class="field wide">
+                        <label for="meetingVenueInput">Venue *</label>
+                        <input type="text" id="meetingVenueInput" placeholder="Venue" required>
+                    </div>
+
+                    <div class="field wide">
+                        <div class="agenda-builder-head">
+                            <label style="margin:0;">Agenda</label>
+                            <button type="button" id="addMeetingAgendaLineBtn" class="btn btn-secondary btn-sm">+ Add Agenda</button>
+                        </div>
+                        <div id="meetingAgendaLines" class="agenda-lines-list"></div>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="cancelMeetingModalBtn" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" id="saveMeetingBtn" class="btn btn-primary">Save Meeting</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>

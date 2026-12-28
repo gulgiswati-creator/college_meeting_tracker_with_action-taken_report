@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | College Meeting Tracker with Action-Taken Report</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="dashboard">
+    <div class="app-layout">
+        <aside id="appSidebar" class="sidebar"></aside>
+        <div class="main-area">
+            <header id="appTopbar" class="topbar"></header>
+            <main class="page-content">
+                <div id="globalAlert" class="alert-banner" role="status"></div>
+
+                <section class="welcome-strip">
+                    <div>
+                        <h2 id="welcomeHeading">Welcome</h2>
+                    </div>
+                    <div id="dashboardQuickActions" class="row-actions"></div>
+                </section>
+
+                <section class="stat-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Meetings</div>
+                        <div class="stat-value" id="statMeetings">0</div>
+                    </div>
+                    <div class="stat-card stat-blue">
+                        <div class="stat-label">Total Agenda Items</div>
+                        <div class="stat-value" id="statAgendas">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Assigned Tasks</div>
+                        <div class="stat-value" id="statTasks">0</div>
+                    </div>
+                    <div class="stat-card stat-amber">
+                        <div class="stat-label">Awaiting Status</div>
+                        <div class="stat-value" id="statPending">0</div>
+                    </div>
+                    <div class="stat-card stat-green">
+                        <div class="stat-label">Status Updated</div>
+                        <div class="stat-value" id="statCompleted">0</div>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-head">
+                        <h3>Final Status Update Progress</h3>
+                        <b id="completionPct" style="font-size:16px;color:var(--navy-900);">0%</b>
+                    </div>
+                    <div class="progress-track">
+                        <div id="completionBar" class="progress-fill"></div>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-head">
+                        <h3>Recent Meetings</h3>
+                        <a href="/meetings.html" class="btn btn-secondary btn-sm">View All Meetings</a>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Meeting Title</th>
+                                    <th>Meeting Type</th>
+                                    <th>Department</th>
+                                    <th>Date &amp; Time</th>
+                                    <th>Venue</th>
+                                    <th>Agendas</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentMeetingsBody">
+                                <tr><td colspan="7" class="empty-state">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+            <footer class="page-footer">
+                <span>GSSS Institute of Engineering and Technology for Women, Mysuru</span>
+            </footer>
+        </div>
+    </div>
+    <script src="/js/app.js"></script>
+</body>
+</html>

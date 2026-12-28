@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda &amp; Action Tracking | College Meeting Tracker with Action-Taken Report</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="workspace">
+    <div class="app-layout">
+        <aside id="appSidebar" class="sidebar"></aside>
+        <div class="main-area">
+            <header id="appTopbar" class="topbar"></header>
+            <main class="page-content">
+                <div id="globalAlert" class="alert-banner" role="status"></div>
+
+                <!-- Meeting Selection & Details -->
+                <section class="panel">
+                    <div class="panel-head">
+                        <h3>Meeting</h3>
+                        <div class="row-actions">
+                            <select id="workspaceMeetingSelect" style="min-width:280px;">
+                                <option value="">Select a meeting...</option>
+                            </select>
+                            <a id="wsMomLink" href="/mom.html" class="btn btn-secondary btn-sm" style="display:none;">MoM</a>
+                            <a id="wsAtrLink" href="/atr.html" class="btn btn-secondary btn-sm" style="display:none;">ATR</a>
+                        </div>
+                    </div>
+
+                    <div id="meetingDetailsBox" class="info-grid" style="display:none;">
+                        <div class="info-item"><small>Meeting Title</small><b id="wsTitle">-</b></div>
+                        <div class="info-item"><small>Meeting Type</small><b id="wsType">-</b></div>
+                        <div class="info-item"><small>Department</small><b id="wsDept">-</b></div>
+                        <div class="info-item"><small>Date</small><b id="wsDate">-</b></div>
+                        <div class="info-item"><small>Time</small><b id="wsTime">-</b></div>
+                        <div class="info-item"><small>Venue</small><b id="wsVenue">-</b></div>
+                    </div>
+                </section>
+
+                <!-- Section 1: Add Agenda Items (Agendas from Create Meeting appear automatically in the Agenda column) -->
+                <section id="agendaListPanel" class="panel" style="display:none;">
+                    <div class="panel-head">
+                        <h3>Add Agenda Items</h3>
+                        <button type="button" id="openNewAgendaBtn" class="btn btn-primary btn-sm" style="display:none;">+ Add Agenda</button>
+                    </div>
+
+                    <!-- Collapsible Editor (shown only when clicking + Add Agenda or Edit on a row) -->
+                    <div id="agendaEditorBox" style="display:none;background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;margin-bottom:16px;">
+                        <div class="panel-head" style="margin-bottom:12px;">
+                            <h3 id="agendaFormHeading" style="font-size:15px;">Add Agenda</h3>
+                            <button type="button" id="cancelAgendaEditBtn" class="btn btn-secondary btn-sm">Cancel</button>
+                        </div>
+                        <form id="agendaForm">
+                            <input type="hidden" id="agendaIdInput">
+                            <div class="form-grid">
+                                <div class="field">
+                                    <label for="agendaTitleInput">Agenda *</label>
+                                    <input type="text" id="agendaTitleInput" placeholder="Agenda" required>
+                                </div>
+                                <div class="field">
+                                    <label for="agendaInChargeInput">In-Charge</label>
+                                    <select id="agendaInChargeInput">
+                                        <option value="">Select faculty / HOD...</option>
+                                    </select>
+                                </div>
+                                <div class="field wide">
+                                    <label for="agendaDiscussionInput">Discussion</label>
+                                    <textarea id="agendaDiscussionInput" rows="3" placeholder="Discussion"></textarea>
+                                </div>
+                                <div class="field wide">
+                                    <label for="agendaActionPlannedInput">Action Planned</label>
+                                    <textarea id="agendaActionPlannedInput" rows="3" placeholder="Action Planned"></textarea>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" id="saveAgendaBtn" class="btn btn-primary">Save Agenda</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style="width:45px;">#</th>
+                                    <th style="width:18%;">Agenda</th>
+                                    <th style="width:27%;">Discussion</th>
+                                    <th style="width:25%;">Action Planned</th>
+                                    <th style="width:13%;">In-Charge</th>
+                                    <th style="width:13%;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="agendaTableBody">
+                                <tr><td colspan="6" class="empty-state">No agenda items.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 2: Action Tracking -->
+                <section id="actionTrackingSection" class="panel">
+                    <div class="panel-head">
+                        <h3>Action Tracking</h3>
+                    </div>
+
+                    <div class="filter-bar">
+                        <div class="field">
+                            <label for="actionScopeSelect">View Scope</label>
+                            <select id="actionScopeSelect">
+                                <option value="selected">Selected Meeting Only</option>
+                                <option value="all">All Meetings</option>
+                            </select>
+                        </div>
+                        <div class="field" id="actionFacultyFilterWrap">
+                            <label for="actionFilterFaculty">Filter by Faculty / In-Charge</label>
+                            <select id="actionFilterFaculty">
+                                <option value="">All Assigned Users</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="actionFilterText">Search Final Status</label>
+                            <input type="search" id="actionFilterText" placeholder="Search status text...">
+                        </div>
+                        <button type="button" id="clearActionFiltersBtn" class="btn btn-secondary">Clear</button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style="width:14%;">Meeting Title</th>
+                                    <th style="width:14%;">Agenda Title</th>
+                                    <th style="width:22%;">Discussion / Task Description</th>
+                                    <th style="width:20%;">Action Planned</th>
+                                    <th style="width:12%;">In-Charge</th>
+                                    <th style="width:18%;">Final Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="actionsTableBody">
+                                <tr><td colspan="6" class="empty-state">No action items.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+            <footer class="page-footer">
+                <span>GSSS Institute of Engineering and Technology for Women, Mysuru</span>
+            </footer>
+        </div>
+    </div>
+    <script src="/js/app.js"></script>
+</body>
+</html>

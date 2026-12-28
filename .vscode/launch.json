@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Run College Meeting Tracker (Port 8082)",
+      "request": "launch",
+      "mainClass": "com.college.meetingtracker.MeetingTrackerApplication",
+      "projectName": "college-meeting-tracker",
+      "env": {
+        "DB_HOST": "localhost",
+        "DB_PORT": "3306",
+        "DB_NAME": "college_meeting_tracker_v4",
+        "DB_USERNAME": "root",
+        "DB_PASSWORD": "CHANGE_ME"
+      }
+    }
+  ]
+}

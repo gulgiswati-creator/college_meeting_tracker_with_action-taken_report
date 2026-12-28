@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATR | College Meeting Tracker with Action-Taken Report</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="atr">
+    <div class="app-layout">
+        <aside id="appSidebar" class="sidebar"></aside>
+        <div class="main-area">
+            <header id="appTopbar" class="topbar"></header>
+            <main class="page-content">
+                <div id="globalAlert" class="alert-banner" role="status"></div>
+
+                <section class="panel no-print">
+                    <div class="panel-head" style="margin-bottom:0;">
+                        <h3>Action Taken Report (ATR)</h3>
+                        <div class="row-actions">
+                            <select id="atrMeetingSelect" style="min-width:280px;">
+                                <option value="">Select meeting...</option>
+                            </select>
+                            <button type="button" id="printAtrBtn" class="btn btn-primary" disabled>Print / Save as PDF</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="atrReportContainer" class="panel">
+                    <div class="empty-state">Select a meeting.</div>
+                </section>
+            </main>
+            <footer class="page-footer">
+                <span>GSSS Institute of Engineering and Technology for Women, Mysuru</span>
+            </footer>
+        </div>
+    </div>
+    <script src="/js/app.js"></script>
+</body>
+</html>

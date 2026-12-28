@@ -1,0 +1,10 @@
+target/
+*.class
+*.log
+*.jar
+*.war
+.env
+data/
+application-local.properties
+.DS_Store
+Thumbs.db

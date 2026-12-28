@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Meeting Tracker with Action-Taken Report</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="login-body" data-page="login">
+    <div class="login-wrapper">
+        <div class="login-header">
+            <h1 class="login-app-title">College Meeting Tracker with Action-Taken Report</h1>
+            <div class="login-college">GSSS Institute of Engineering and Technology for Women, Mysuru</div>
+        </div>
+
+        <div class="login-card">
+            <h2>Sign In</h2>
+
+            <form id="loginForm" novalidate>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="name@college.com" autocomplete="username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                        <button type="button" id="togglePasswordBtn" class="toggle-password" aria-label="Show password">Show</button>
+                    </div>
+                </div>
+
+                <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-full">Sign In</button>
+                <div id="loginError" class="form-error" role="alert"></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
